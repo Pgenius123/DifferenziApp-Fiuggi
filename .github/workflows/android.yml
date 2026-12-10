@@ -27,10 +27,11 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build APK
+        working-directory: DifferenziApp_Fiuggi_v2_Android
         run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: DifferenziApp-Fiuggi
-          path: app/build/outputs/apk/debug/*.apk
+          path: DifferenziApp_Fiuggi_v2_Android/app/build/outputs/apk/debug/*.apk
