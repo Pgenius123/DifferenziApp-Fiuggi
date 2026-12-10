@@ -4,34 +4,31 @@ name: Build Android APK
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [ main ]
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v5
+      - uses: actions/checkout@v5
 
-      - name: Set up Java
-        uses: actions/setup-java@v5
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v5
-        with:
-          gradle-version: '8.9'
+      - name: Install Android SDK packages
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Build APK
-        working-directory: DifferenziApp_Fiuggi_v2_Android
+        working-directory: DifferenziApp_Fiuggi_calendario_navigabile
         run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: DifferenziApp-Fiuggi
-          path: DifferenziApp_Fiuggi_v2_Android/app/build/outputs/apk/debug/*.apk
+          name: Fiuggi-Raccolta-APK-v2
+          path: DifferenziApp_Fiuggi_calendario_navigabile/app/build/outputs/apk/debug/*.apk
