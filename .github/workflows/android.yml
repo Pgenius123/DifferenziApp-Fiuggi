@@ -16,7 +16,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -27,10 +27,11 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build APK
+        working-directory: DifferenziApp-Fiuggi
         run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: DifferenziApp-Fiuggi
-          path: app/build/outputs/apk/debug/*.apk
+          path: DifferenziApp-Fiuggi/app/build/outputs/apk/debug/*.apk
