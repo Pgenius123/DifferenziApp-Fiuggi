@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'it.fiuggi.differenziapp'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'it.fiuggi.differenziapp'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+}
